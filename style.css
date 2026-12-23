@@ -1,0 +1,444 @@
+/* CSS = how the page LOOKS (colors, sizes, spacing) */
+
+/* Try changing --main-color first! The other colors are mixed from it. */
+:root {
+  --main-color: #be185d;
+  --background: color-mix(in srgb, var(--main-color) 12%, white);
+  --soft: color-mix(in srgb, var(--main-color) 7%, white);
+  --line: color-mix(in srgb, var(--main-color) 16%, white);
+  --text: color-mix(in srgb, var(--main-color) 25%, #111111);
+  --quiet-text: color-mix(in srgb, var(--main-color) 25%, #5a5a5a);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  padding: 48px 16px;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* ---------- The colored top ---------- */
+header {
+  padding: 28px;
+  background: var(--main-color);
+  border-radius: 20px;
+  color: white;
+}
+
+header p {
+  margin: 0;
+  font-size: 15px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+#total-percent {
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+/* A name on the left and a percentage on the right */
+.title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+strong {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Long names go onto a second line */
+h1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The welcome message */
+.welcome-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin-top: 4px;
+  font-size: 17px;
+}
+
+#change-name {
+  padding: 4px 0;
+  background: transparent;
+  color: white;
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+header :focus-visible {
+  outline-color: white;
+}
+
+/* Points, streak and minutes */
+.score {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+/* ---------- Focus timer ---------- */
+.timer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 16px;
+  padding: 16px 24px;
+  background: white;
+  border-radius: 20px;
+}
+
+#clock {
+  font-size: 44px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.timer-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.timer select,
+.timer button {
+  padding: 10px 16px;
+  background: var(--soft);
+  border: none;
+  border-radius: 12px;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.timer button:hover {
+  background: var(--line);
+}
+
+#timer-start {
+  background: var(--main-color);
+  color: white;
+  font-weight: 600;
+}
+
+#timer-start:hover {
+  background: color-mix(in srgb, var(--main-color) 85%, black);
+}
+
+#timer-message {
+  width: 100%;
+  margin: 0;
+  color: var(--quiet-text);
+  font-size: 14px;
+}
+
+/* ---------- Progress bars ---------- */
+.bar {
+  height: 6px;
+  margin-top: 8px;
+  overflow: hidden;
+  background: var(--line);
+  border-radius: 6px;
+}
+
+.bar div {
+  height: 100%;
+  background: var(--main-color);
+  border-radius: 6px;
+}
+
+header .bar {
+  margin-top: 18px;
+  background: rgb(255 255 255 / 25%);
+}
+
+header .bar div {
+  background: white;
+}
+
+/* ---------- Text boxes and buttons ---------- */
+form {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  background: white;
+  border: 1px solid color-mix(in srgb, var(--main-color) 40%, white);
+  border-radius: 12px;
+  color: inherit;
+  font: inherit;
+}
+
+input::placeholder {
+  color: var(--quiet-text);
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+form button {
+  padding: 10px 20px;
+  background: var(--main-color);
+  color: white;
+  font-weight: 600;
+}
+
+form button:hover {
+  background: color-mix(in srgb, var(--main-color) 85%, black);
+}
+
+/* The outline you see when moving around with the Tab key */
+:focus-visible {
+  outline: 2px solid var(--main-color);
+  outline-offset: 2px;
+}
+
+/* ---------- Subjects ---------- */
+.subject {
+  margin-bottom: 16px;
+  padding: 20px 24px;
+  background: white;
+  border-radius: 20px;
+}
+
+/* The part you click to open or close */
+summary {
+  list-style: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The small arrow before each name */
+summary .name::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 12px;
+  border: solid var(--main-color);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(-45deg);
+}
+
+details[open] > summary .name::before {
+  transform: translateY(-3px) rotate(45deg);
+}
+
+.subject > summary .title-row {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.note {
+  margin: 6px 0 0;
+  color: var(--quiet-text);
+  font-size: 14px;
+}
+
+/* ---------- Chapters ---------- */
+.chapter {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.chapter > summary .title-row {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* ---------- Tasks ---------- */
+ul {
+  margin: 8px -12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+}
+
+li:hover {
+  background: var(--soft);
+}
+
+label {
+  display: flex;
+  flex: 1;
+  gap: 14px;
+  min-width: 0;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+label span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Our own round checkbox */
+input[type="checkbox"] {
+  display: grid;
+  flex-shrink: 0;
+  place-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  appearance: none;
+  border: 2px solid color-mix(in srgb, var(--main-color) 60%, white);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+input[type="checkbox"]:checked {
+  background: var(--main-color);
+  border-color: var(--main-color);
+}
+
+/* The white tick: two sides of a small rotated box */
+input[type="checkbox"]:checked::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+li.done span {
+  color: var(--quiet-text);
+  text-decoration: line-through;
+}
+
+.delete {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  color: var(--quiet-text);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.delete:hover,
+.delete-group:hover {
+  background: #fbe9e7;
+  color: #b3261e;
+}
+
+/* The ready-made tasks */
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quick button {
+  padding: 6px 12px;
+  background: var(--soft);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.quick button:hover {
+  background: var(--line);
+}
+
+.delete-group {
+  display: block;
+  margin: 10px 0 0 -10px;
+  padding: 6px 10px;
+  background: transparent;
+  color: var(--quiet-text);
+  font-size: 14px;
+}
+
+/* ---------- When there are no subjects ---------- */
+#empty {
+  margin: 0;
+  padding: 32px 16px;
+  color: var(--quiet-text);
+  text-align: center;
+}
+
+/* ---------- Small screens (phones) ---------- */
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  header {
+    padding: 22px 20px;
+  }
+
+  h1,
+  #total-percent {
+    font-size: 27px;
+  }
+
+  .subject {
+    padding: 18px 18px;
+  }
+
+  .timer {
+    padding: 14px 18px;
+  }
+
+  #clock {
+    font-size: 36px;
+  }
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- HTML = what is ON the page (text, buttons, boxes) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- The colored part at the top, with your total progress -->
+    <header>
+      <p>Study Planner · <span id="today"></span></p>
+      <div class="title-row">
+        <h1 id="hello">Welcome!</h1>
+        <strong id="total-percent">0%</strong>
+      </div>
+      <p class="welcome-row">
+        <span id="welcome" aria-live="polite"></span>
+        <button id="change-name" type="button" hidden>Change name</button>
+      </p>
+      <div class="bar"><div id="total-bar"></div></div>
+      <p class="score">
+        <span id="points"></span>
+        <span id="streak"></span>
+        <span id="minutes"></span>
+      </p>
+    </header>
+
+    <!-- Asks for your name on the first visit -->
+    <form id="name-form" hidden>
+      <input id="name-input" type="text" placeholder="Your name" aria-label="Your name" maxlength="30" autocomplete="given-name">
+      <button type="submit">Save</button>
+    </form>
+
+    <!-- The focus timer -->
+    <section class="timer" aria-label="Focus timer">
+      <div id="clock" role="timer">25:00</div>
+      <div class="timer-buttons">
+        <select id="timer-length" aria-label="Session length">
+          <option value="15">15 min</option>
+          <option value="25">25 min</option>
+          <option value="50">50 min</option>
+        </select>
+        <button id="timer-stop" type="button" hidden>Stop</button>
+        <button id="timer-start" type="button">Start focus</button>
+      </div>
+      <p id="timer-message" aria-live="polite">Finish a focus session to earn a point for every minute.</p>
+    </section>
+
+    <!-- The box where you type a new subject -->
+    <form id="subject-form">
+      <input id="subject-input" type="text" placeholder="Add a subject, like Biology" aria-label="New subject" maxlength="80" autocomplete="off">
+      <button type="submit">Add</button>
+    </form>
+
+    <!-- Only shown when there are no subjects -->
+    <p id="empty">Add a subject, then its chapters, then the tasks for each chapter.<br>Tick tasks off and the percentages update for you.</p>
+
+    <!-- script.js puts the subjects here -->
+    <div id="subjects"></div>
+  </main>
+
+  <script src="focus.js"></script>
+  <script src="welcome.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
